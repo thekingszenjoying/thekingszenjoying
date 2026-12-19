@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b10">
+<title>LINKBIO — Your Digital Space</title>
+<style>
+:root{--cyan:#00ffff;--bg1:#000;--bg2:#00383d;--accent:#00ffff;--glass:rgba(255,255,255,.075);--line:rgba(255,255,255,.16);--txt:#f4ffff;--muted:#a8c4c7}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:var(--txt);background:radial-gradient(circle at 15% 15%,#06434a 0,transparent 35%),linear-gradient(135deg,var(--bg1),var(--bg2));background-attachment:fixed;transition:background .4s}
+button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.glass{background:var(--glass);border:1px solid var(--line);box-shadow:0 12px 45px #0005,inset 0 1px #ffffff12;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+#loader{position:fixed;inset:0;z-index:99;display:grid;place-content:center;gap:16px;text-align:center;background:#02090df2;transition:.5s}#loader.hide{opacity:0;visibility:hidden}.spinner{width:44px;height:44px;border:3px solid #ffffff24;border-top-color:var(--cyan);border-radius:50%;margin:auto;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}@keyframes glow{50%{box-shadow:0 0 30px color-mix(in srgb,var(--accent),transparent 65%)}}
+header{height:76px;padding:12px clamp(16px,5vw,70px);display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;background:#02090d65;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}.brandmark{width:42px;height:42px;border-radius:14px;object-fit:cover;background:#ffffff12;border:1px solid var(--line)}.brandname{font-weight:800;letter-spacing:.08em}.brandname span{color:var(--accent)}.wrap{width:min(100% - 32px,850px);margin:34px auto 25px}.profile{overflow:hidden;border-radius:30px;animation:rise .7s both}.banner{height:auto;aspect-ratio:1211/681;background:linear-gradient(120deg,#06444a,#071014);position:relative;overflow:hidden}.banner img{width:100%;height:100%;object-fit:cover;display:block}.profilebody{text-align:center;padding:0 25px 30px}.avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;border:4px solid #14282b;margin-top:-56px;position:relative;background:#102125;box-shadow:0 8px 35px #0008}.username{font-size:clamp(25px,5vw,34px);font-weight:850;margin:14px 0 7px}.desc{color:var(--muted);max-width:560px;margin:0 auto;line-height:1.65;white-space:pre-wrap}.links{display:grid;gap:13px;margin:25px auto 0;max-width:540px}.social{display:flex;align-items:center;gap:14px;padding:12px 17px;border-radius:18px;text-decoration:none;color:var(--txt);transition:.25s;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(15px)}.social:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 8px 28px #00ffff20}.social img{width:38px;height:38px;object-fit:cover;border-radius:12px;background:#ffffff15}.social strong{flex:1;text-align:left}.social .arrow{color:var(--accent);font-size:20px}.empty{color:var(--muted);padding:20px}.creator{width:max-content;max-width:calc(100% - 32px);margin:28px auto 38px;padding:11px 19px;text-align:center;color:#9bb8ba;font-size:11px;letter-spacing:.09em;text-transform:uppercase;border:1px solid #ffffff18;border-radius:999px;background:linear-gradient(120deg,#ffffff0b,#00ffff0b);box-shadow:0 8px 28px #0004,inset 0 1px #ffffff10;backdrop-filter:blur(16px);cursor:default;user-select:none;transition:.25s}.creator:hover{border-color:var(--accent);box-shadow:0 0 22px #00ffff20}.creator span{color:var(--accent);font-weight:800}.creator .heart{display:inline-block;margin:0 4px;animation:heartbeat 1.8s ease-in-out infinite}@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+/* admin */
+#admin{display:none;min-height:100vh;padding:24px 18px 100px}.admin-shell{width:min(100%,1050px);margin:auto}.admin-head{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 20px;border-radius:22px;margin-bottom:24px}.admin-id{display:flex;align-items:center;gap:12px}.admin-id img{width:42px;height:42px;border-radius:14px;object-fit:cover}.admin-id small{display:block;color:var(--muted);font-size:11px}.admin-id b{letter-spacing:.06em}.panel{border-radius:25px;padding:clamp(18px,4vw,30px);min-height:350px}.panel h2{margin:0 0 6px;font-size:25px}.sub{color:var(--muted);margin:0 0 24px;font-size:14px}.nav{display:flex;gap:8px;width:max-content;max-width:100%;padding:7px;border-radius:999px;margin:0 auto 20px;position:sticky;top:86px;z-index:4}.nav button{border:0;background:transparent;padding:12px 20px;border-radius:999px;color:var(--muted);font-weight:700}.nav button.active{background:var(--accent);color:#001416;box-shadow:0 4px 18px #00ffff38}.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:13px;color:#c5dddd;font-weight:650}.field input,.field textarea{width:100%;padding:13px 14px;color:var(--txt);background:#020b0db8;border:1px solid var(--line);border-radius:13px;outline:none}.field input:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #00ffff18}.field textarea{min-height:90px;resize:vertical}.hint{font-size:11px;color:var(--muted)}.btn{border:1px solid #ffffff25;background:linear-gradient(120deg,var(--accent),#00aeb8);color:#001416;font-weight:800;padding:12px 18px;border-radius:13px;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.btn.secondary{background:#ffffff12;color:var(--txt)}.btn.danger{background:#5d2028;color:#fff}.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1}.loginbox{width:min(100%,430px);margin:9vh auto;padding:30px;border-radius:26px}.loginbox h2{margin:0 0 8px}.loginbox p{color:var(--muted);font-size:13px;margin:0 0 22px}.error{color:#ff8b9b;font-size:13px;min-height:18px;margin:8px 0}.link-item{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:16px;margin:10px 0;background:#ffffff08}.link-item img{width:48px;height:48px;border-radius:12px;object-fit:cover}.link-item small{display:block;color:var(--muted);overflow-wrap:anywhere}.link-item button{padding:9px 12px}.colorgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.colorgrid input[type=color]{height:48px;padding:4px}.preview-note{padding:13px;border-radius:14px;background:#00ffff10;color:#b8e5e7;font-size:12px;line-height:1.5;margin:18px 0}.mobile-nav{display:none}
+@media(max-width:650px){header{height:65px}.wrap{margin-top:18px}.profile{border-radius:23px}.profilebody{padding:0 16px 23px}.avatar{width:94px;height:94px;margin-top:-47px}.admin-head{padding:12px}.nav{display:none}.mobile-nav{display:flex;position:fixed;bottom:12px;left:12px;right:12px;z-index:10;justify-content:space-around;padding:7px;border-radius:22px;background:#071518eF}.mobile-nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:8px 10px;border-radius:13px}.mobile-nav button.active{color:var(--accent);background:#00ffff15}.mobile-nav button span{display:block;font-size:18px;margin-bottom:3px}#admin{padding:12px 12px 100px}.panel{padding:19px}.loginbox{margin:12vh auto;padding:23px}.link-item{grid-template-columns:45px 1fr auto;gap:8px}.link-item img{width:42px;height:42px}.link-item button{padding:8px;font-size:12px}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="spinner"></div><b>sedang proses....</b></div>
+<header id="publicHeader"><img class="brandmark" id="brandLogo" alt="Logo"><div class="brandname" id="brandName">LINK<span>BIO</span></div></header>
+<main id="public">
+ <div class="wrap">
+  <section class="profile glass">
+   <div class="banner" id="bannerBox"><img id="bannerImg" alt="Banner"></div>
+   <div class="profilebody"><img class="avatar" id="avatarImg" alt="Logo profil"><h1 class="username" id="username">Your Username</h1><p class="desc" id="description">Your short description goes here.</p><div class="links" id="publicLinks"></div></div>
+  </section>
+  <div class="creator" id="creator">Created with <span class="heart">♥</span> by <span id="creatorName">Thekingszenjoy</span></div>
+ </div>
+</main>
+<section id="admin">
+ <div class="admin-shell">
+  <div id="loginView" class="loginbox glass">
+   <div class="admin-id"><img id="loginLogo" alt="Admin"><div><b>LINKBIO ADMIN</b><small>Private dashboard access</small></div></div>
+   <h2 style="margin-top:25px">Welcome back.</h2><p>Masuk menggunakan email admin dan password Anda.</p>
+   <form id="loginForm"><div class="field"><label for="email">Email admin</label><input id="email" type="email" placeholder="Masukkan email admin" autocomplete="username" required></div><div class="field"><label for="password">Password admin</label><input id="password" type="password" placeholder="Masukkan password admin" autocomplete="current-password" required></div><div class="error" id="loginError"></div><button class="btn" style="width:100%">MASUK DASHBOARD →</button></form>
+   <button class="btn secondary" style="width:100%;margin-top:12px" onclick="goPublic()">← Kembali ke website</button>
+  </div>
+  <div id="dashboard" style="display:none">
+   <div class="admin-head glass"><div class="admin-id"><img id="adminLogo" alt="Admin logo"><div><b>ADMIN PANEL</b><small>Manage your LinkBio</small></div></div><button class="btn secondary" onclick="goPublic()">Lihat website ↗</button></div>
+   <nav class="nav glass" id="desktopNav"><button class="active" data-tab="profile">◉ Profil</button><button data-tab="links">↗ Links</button><button data-tab="appearance">✧ Tampilan</button><button data-tab="logout">⇥ Log out</button></nav>
+   <div class="panel glass" id="panel"></div>
+   <nav class="mobile-nav glass" id="mobileNav"><button class="active" data-tab="profile"><span>◉</span>Profil</button><button data-tab="links"><span>↗</span>Links</button><button data-tab="appearance"><span>✧</span>Tampilan</button><button data-tab="logout"><span>⇥</span>Keluar</button></nav>
+  </div>
+ </div>
+</section>
+<script>
+/* DEMO ONLY: kredensial di sisi browser tidak aman untuk website produksi. */
+const ADMIN_EMAIL='zeetrik123@gmail.com';
+const ADMIN_PASSWORD='zeetrik_123@';
+const DEFAULT={
+ store:'LINKBIO',username:'Your Username',description:'Selamat datang! Temukan semua sosial media dan link penting saya di sini.',creator:'Thekingszenjoy',
+ banner:'',logo:'',links:[],bg1:'#000000',bg2:'#00383d',accent:'#00ffff',gradient:true,bgImage:''
+};
+let data;
+try{data={...DEFAULT,...JSON.parse(localStorage.getItem('linkbio_data')||'{}')}}catch(e){data={...DEFAULT}}
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem('linkbio_data',JSON.stringify(data));renderPublic()}catch(err){throw new Error('Penyimpanan browser penuh atau dibatasi. Hapus data gambar lama atau gunakan gambar yang lebih kecil, lalu coba lagi. Detail: '+(err&&err.message?err.message:'penyimpanan gagal.'))}}
+function setTheme(){document.documentElement.style.setProperty('--bg1',data.bg1);document.documentElement.style.setProperty('--bg2',data.gradient?data.bg2:data.bg1);document.documentElement.style.setProperty('--accent',data.accent);document.documentElement.style.setProperty('--cyan',data.accent);document.body.style.background=data.bgImage?`linear-gradient(#0008,#0008),url("${data.bgImage}") center/cover fixed`:data.gradient?`radial-gradient(circle at 15% 15%,${data.bg2} 0,transparent 35%),linear-gradient(135deg,${data.bg1},${data.bg2})`:`${data.bg1}`}
+function renderPublic(){
+ setTheme();$('brandName').textContent=data.store;$('username').textContent=data.username;$('description').textContent=data.description;$('creatorName').textContent='Thekingszenjoy';
+ $('brandLogo').src=data.logo||placeholder('L');$('avatarImg').src=data.logo||placeholder('L');$('loginLogo').src=data.logo||placeholder('A');$('adminLogo').src=data.logo||placeholder('A');
+ $('bannerImg').src=data.banner||placeholderBanner();$('bannerImg').style.display=data.banner?'block':'none';$('bannerBox').style.background='linear-gradient(120deg,#06444a,#071014)';
+ $('publicLinks').innerHTML=data.links.length?data.links.map((l,i)=>`<a class="social" href="${safeUrl(l.url)}" target="_blank" rel="noopener noreferrer"><img src="${l.icon||placeholder('↗')}" alt=""><strong>${esc(l.name)}</strong><span class="arrow">↗</span></a>`).join(''):'<div class="empty">Link akan ditampilkan di sini.</div>';
+}
+function placeholder(t){return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100%" height="100%" rx="20" fill="#12383d"/><text x="50%" y="57%" font-size="48" text-anchor="middle" fill="#00ffff">${t}</text></svg>`)}
+function placeholderBanner(){return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1211" height="681"><defs><linearGradient id="g"><stop stop-color="#00191c"/><stop offset="1" stop-color="#08747a"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/><circle cx="900" cy="100" r="300" fill="#00ffff" opacity=".08"/></svg>')}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function safeUrl(u=''){try{let x=new URL(u);return ['http:','https:'].includes(x.protocol)?x.href:'#'}catch(e){return '#'}}
+function goAdmin(){ $('public').style.display='none';$('publicHeader').style.display='none';$('admin').style.display='block';$('loginView').style.display='block';$('dashboard').style.display='none';window.scrollTo(0,0)}
+function goPublic(){ $('admin').style.display='none';$('public').style.display='block';$('publicHeader').style.display='flex';window.scrollTo(0,0);renderPublic()}
+$('creator').addEventListener('click',goAdmin);
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();if($('email').value.trim().toLowerCase()===ADMIN_EMAIL&&$('password').value===ADMIN_PASSWORD){$('loginError').textContent='';$('loginView').style.display='none';$('dashboard').style.display='block';showTab('profile')}else{$('loginError').textContent='Email atau sandi tidak sesuai. Periksa kembali data login.'}});
+function showTab(tab){
+ if(tab==='logout'){if(confirm('Keluar dari dashboard admin?'))goPublic();return}
+ document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+ const p=$('panel');
+ if(tab==='profile')p.innerHTML=`<h2>Profil</h2><p class="sub">Atur identitas utama halaman LinkBio Anda.</p>
+ <div class="field"><label>Nama store (navbar)</label><input id="fStore" value="${esc(data.store)}"></div>
+ <div class="field"><label>Banner (rasio 1211 : 681, maksimal 5 MB)</label><input id="fBanner" type="file" accept="image/*"><span class="hint">Disarankan rasio 1211:681. File akan disimpan di browser.</span></div>
+ <div class="field"><label>Logo profil (rasio 1:1, maksimal 5 MB)</label><input id="fLogo" type="file" accept="image/*"></div>
+ <div class="field"><label>Username</label><input id="fUsername" value="${esc(data.username)}"></div>
+ <div class="field"><label>Deskripsi</label><textarea id="fDescription">${esc(data.description)}</textarea></div>
+ <button class="btn" id="saveProfile">Simpan perubahan</button>`;
+ if(tab==='links')p.innerHTML=`<h2>Links</h2><p class="sub">Tambahkan tautan media sosial atau halaman penting.</p>
+ <div class="field"><label>Nama media sosial</label><input id="linkName" placeholder="Contoh: Instagram"></div>
+ <div class="field"><label>Logo media sosial (1:1, maksimal 5 MB)</label><input id="linkIcon" type="file" accept="image/*"></div>
+ <div class="field"><label>URL / Link</label><input id="linkUrl" placeholder="https://..."></div><button class="btn" id="addLink">＋ Tambah link</button>
+ <div style="margin-top:25px"><b>Daftar link (${data.links.length})</b><div id="linkList">${data.links.map((l,i)=>`<div class="link-item"><img src="${l.icon||placeholder('↗')}"><div><b>${esc(l.name)}</b><small>${esc(l.url)}</small></div><button class="btn danger" data-delete="${i}">Hapus</button></div>`).join('')||'<p class="sub">Belum ada link.</p>'}</div></div>`;
+ if(tab==='appearance')p.innerHTML=`<h2>Tampilan</h2><p class="sub">Sesuaikan warna dan latar belakang website.</p>
+ <div class="colorgrid"><div class="field"><label>Warna background utama</label><input id="bg1" type="color" value="${data.bg1}"></div><div class="field"><label>Warna gradasi kedua</label><input id="bg2" type="color" value="${data.bg2}"></div><div class="field"><label>Warna tombol & aksen</label><input id="accent" type="color" value="${data.accent}"></div></div>
+ <div class="field"><label><input id="gradient" type="checkbox" ${data.gradient?'checked':''} style="width:auto"> Gunakan gradasi background</label></div>
+ <div class="field"><label>Foto background (opsional, maksimal 5 MB)</label><input id="bgImage" type="file" accept="image/*"></div>
+ <div class="row"><button class="btn" id="saveAppearance">Simpan tampilan</button><button class="btn secondary" id="resetAppearance">Reset warna</button></div>
+ <div class="preview-note">Tips: gunakan gambar berukuran ringan agar halaman tetap cepat dibuka. Jika foto background dipilih, foto akan menggantikan latar gradasi.</div>`;
+ bindPanel(tab);
+}
+async function fileData(input){
+ const f=input.files && input.files[0];
+ if(!f)return null;
+ if(!f.type || !f.type.startsWith('image/')) throw new Error('File harus berupa gambar JPG, PNG, WEBP, atau format gambar lainnya.');
+ if(f.size>5*1024*1024) throw new Error('Ukuran file maksimal 5 MB. Pilih gambar yang lebih kecil.');
+ let img=null, objectUrl=null;
+ try{
+  // Hindari FileReader: beberapa browser Android/WebView gagal membaca file dari Documents.
+  if(typeof createImageBitmap==='function'){
+   try{img=await createImageBitmap(f)}catch(e){}
+  }
+  if(!img){
+   objectUrl=URL.createObjectURL(f);
+   img=await new Promise((resolve,reject)=>{
+    const image=new Image();
+    image.onload=()=>resolve(image);
+    image.onerror=()=>reject(new Error('Browser tidak dapat membuka gambar ini. Coba pilih JPG atau PNG dari penyimpanan perangkat.'));
+    image.src=objectUrl;
+   });
+  }
+  const isSquare=input.id==='fLogo'||input.id==='linkIcon';
+  const isBanner=input.id==='fBanner';
+  const maxW=isSquare?600:(isBanner?1400:1600);
+  const maxH=isSquare?600:(isBanner?900:1200);
+  const width=img.width||img.naturalWidth, height=img.height||img.naturalHeight;
+  if(!width||!height)throw new Error('Ukuran gambar tidak terbaca. Coba pilih gambar lain.');
+  const scale=Math.min(1,maxW/width,maxH/height);
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(width*scale));
+  canvas.height=Math.max(1,Math.round(height*scale));
+  const ctx=canvas.getContext('2d');
+  if(!ctx)throw new Error('Browser tidak mendukung pemrosesan gambar.');
+  ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  const blob=await new Promise((resolve,reject)=>{
+   canvas.toBlob(b=>b?resolve(b):reject(new Error('Gagal mengompres gambar. Coba format JPG atau PNG.')),'image/webp',.78);
+  });
+  const buffer=await blob.arrayBuffer();
+  const bytes=new Uint8Array(buffer);
+  let binary='';
+  const chunk=0x8000;
+  for(let i=0;i<bytes.length;i+=chunk)binary+=String.fromCharCode(...bytes.subarray(i,i+chunk));
+  const result='data:image/webp;base64,'+btoa(binary);
+  if(result.length>1800000)throw new Error('Hasil gambar masih terlalu besar. Coba gambar dengan resolusi lebih kecil.');
+  return result;
+ }catch(err){
+  if(err && err.message)throw err;
+  throw new Error('Gambar gagal diproses oleh browser. Coba pilih ulang file dari folder Download atau Galeri.');
+ }finally{
+  if(objectUrl)URL.revokeObjectURL(objectUrl);
+  if(img && typeof img.close==='function')img.close();
+ }
+}
+function bindPanel(tab){
+ if(tab==='profile')$('saveProfile').onclick=async()=>{try{const banner=await fileData($('fBanner')),logo=await fileData($('fLogo'));data.store=$('fStore').value.trim()||'LINKBIO';data.username=$('fUsername').value.trim();data.description=$('fDescription').value;if(banner)data.banner=banner;if(logo)data.logo=logo;save();alert('Profil berhasil disimpan.')}catch(e){alert(e&&e.message?e.message:'Terjadi kesalahan saat memproses gambar. Silakan coba lagi.')}};
+ if(tab==='links'){
+ $('addLink').onclick=async()=>{try{const name=$('linkName').value.trim(),url=$('linkUrl').value.trim(),icon=await fileData($('linkIcon'));if(!name||!url)throw Error('Nama media sosial dan URL wajib diisi.');if(safeUrl(url)==='#')throw Error('Masukkan URL yang valid (http/https).');data.links.push({name,url,icon:icon||''});save();showTab('links')}catch(e){alert(e&&e.message?e.message:'Terjadi kesalahan saat memproses gambar. Silakan coba lagi.')}};
+ document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{data.links.splice(Number(b.dataset.delete),1);save();showTab('links')});
+ }
+ if(tab==='appearance'){
+ $('saveAppearance').onclick=async()=>{try{const img=await fileData($('bgImage'));data.bg1=$('bg1').value;data.bg2=$('bg2').value;data.accent=$('accent').value;data.gradient=$('gradient').checked;if(img)data.bgImage=img;save();alert('Tampilan berhasil disimpan.')}catch(e){alert(e&&e.message?e.message:'Terjadi kesalahan saat memproses gambar. Silakan coba lagi.')}};
+ $('resetAppearance').onclick=()=>{data.bg1=DEFAULT.bg1;data.bg2=DEFAULT.bg2;data.accent=DEFAULT.accent;data.gradient=true;data.bgImage='';save();showTab('appearance')};
+ }
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+renderPublic();
+window.addEventListener('load',()=>setTimeout(()=>$('loader').classList.add('hide'),850));
+</script>
+</body>
+</html>
